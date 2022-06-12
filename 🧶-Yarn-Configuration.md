@@ -1,3 +1,5 @@
+# Yarn Workspaces
+
 How this project's workspaces were configured and how to work with them during development.
 
 ## Initialize Yarn
@@ -59,3 +61,25 @@ To reference nested package scripts
 ```bash
 $ yarn workspace <workspace-name> <command_name>
 ```
+
+# Yarn Plug'n'Play
+
+## TypeScript + PnP
+
+Smart IDEs (such as VSCode or IntelliJ) require special configuration for TypeScript to work when using [Plug'n'Play installs](https://yarnpkg.com/features/pnp).
+
+We need to install TypeScript and setup our IDE for PnP support.
+
+```bash
+$ yarn add -D typescript
+# enable VSCode integration
+$ yarn dlx @yarnpkg/sdks vscode
+```
+
+You can optionally enable [Yarn's TypeScript plugin](https://github.com/yarnpkg/berry/tree/master/packages/plugin-typescript), which helps manage `@types/*` dependencies automatically.
+
+```bash
+$ yarn plugin import typescript
+```
+
+
