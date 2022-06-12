@@ -1,38 +1,58 @@
 How this project's workspaces were configured and how to work with them during development.
 
+## Initialize Yarn
+
+Switch to the latest Yarn version for the fastest way to configure workspaces:
+
+```bash
+$ yarn set version berry
+```
+
+Yarn installs on `.yarn/releases` and can be safely checked in the repo.
+
+Add a `.yarnrc.yml`:
+
+```yml
+nodeLinker: pnp
+yarnPath: .yarn/releases/yarn-3.2.1.cjs
+
+# allows eslint to resolve "react-app" on the frontend
+# https://github.com/facebook/create-react-app/issues/10463
+packageExtensions:
+  react-scripts@*:
+    peerDependencies:
+      eslint-config-react-app: "*"
+```
+
 ## Package Architecture
 
-1. Initialize yarn
+Initialize workspaces. This creates the `packages` folder, `package.json`, and `yarn.lock`.
 
-    ```bash
-    yarn init --yes
-    ```
+```bash
+$ yarn init -w
+```
 
-2. Add workspaces
+Initialize two new packages, one for contract development and one for the frontend that links to it: 
 
-    ```bash
-    mkdir packages
-    cd packages
-    mkdir hardhat
-    yarn init --yes
-    npx create-react-app frontend --template typescript
-    ```
+```bash
+# create a hardhat project
+$ yarn packages/hardhat init
+# create a frontend project using the react app template
+$ yarn create react-app --template typescript packages/frontend
+```
 
-    - Note: workspaces are referenced by the `name` field set in their respective `package.json`, not their folder name.
-
-3. In the root `package.json` add a `private: true` field and `workspaces` field onto the end
-
-    ```json
-    "private": true,
-    "workspaces": {
-      "packages": [
-        "packages/*"
-      ]
-    }
-    ```
+- Note: workspaces will be referenced by the `name` field set in their respective `package.json`, not their folder name. You can change the workspace names there manually.
 
 ## Development
 
-- Run `$ yarn install` from the workspace root to install dependencies for all packages
+To install dependencies for all packages
 
-- Reference nested package scripts from the workspace root with `yarn workspace <workspace-name> <command_name>`
+```bash
+$ yarn install
+```
+
+To reference nested package scripts
+
+```bash
+$ yarn workspace <workspace-name> <command_name>
+```
