@@ -71,6 +71,10 @@ const config: HardhatUserConfig = {
         },
       },
     },
+    /**
+     * Update the default path of the `generated` folder created from a Hardhat deployment to a path in the frontend so that it
+     * can access the ABI of the deployed contract
+     **/
     paths: {
       cache: '../frontend/src/generated/cache',
       artifacts: '../frontend/src/generated/artifacts',
