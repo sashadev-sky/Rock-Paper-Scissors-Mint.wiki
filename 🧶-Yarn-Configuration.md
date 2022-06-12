@@ -17,37 +17,36 @@ Add a `.yarnrc.yml`:
 ```yml
 nodeLinker: pnp
 
-# Currently the preferred way to install Yarn within a project as it ensures that your
-# whole team will use the exact same Yarn version, without having to individually keep it up-to-date
+# Currently preferred way to install Yarn within a project - ensures that your team will use the exact same Yarn version
 yarnPath: .yarn/releases/yarn-3.2.1.cjs
 
 # allows eslint to resolve "react-app" on the frontend: see https://github.com/facebook/create-react-app/issues/10463
-# Documentation: https://yarnpkg.com/configuration/yarnrc#packageExtensions
 packageExtensions:
   react-scripts@*:
     peerDependencies:
       eslint-config-react-app: "*"
 ```
+  - You can find additional documentation on `packageExtensions` [here](https://yarnpkg.com/configuration/yarnrc#packageExtensions)
 
+---
 ## Package Architecture
 
-Initialize workspaces. This creates the `packages` folder, `package.json`, and `yarn.lock`.
+Initialize workspaces.
 
 ```bash
-$ yarn init -w
+$ yarn init -w  # this creates the `packages` folder, `package.json`, and `yarn.lock`.
 ```
 
 Initialize two new packages, one for contract development and one for the frontend that links to it: 
 
 ```bash
-# create a hardhat project
-$ yarn packages/hardhat init
-# create a frontend project using the react app template
-$ yarn create react-app --template typescript packages/frontend
+$ yarn packages/hardhat init  # create a hardhat project
+$ yarn create react-app --template typescript packages/frontend  # create a frontend project using the react app template
 ```
 
 - Note: workspaces will be referenced by the `name` field set in their respective `package.json`, not their folder name. You can change the workspace names there manually.
 
+---
 ## Development
 
 To install dependencies for all packages
@@ -62,19 +61,49 @@ To reference nested package scripts
 $ yarn workspace <workspace-name> <command_name>
 ```
 
+---
+
 # Yarn Plug'n'Play
 
-## TypeScript + PnP
+----
+
+## Editor Setup - VSCode
+
+To support features like go-to-definition a plugin like [ZipFS](https://marketplace.visualstudio.com/items?itemName=arcanis.vscode-zipfs) is needed. Add this extension.
+
+### TypeScript + PnP
 
 Smart IDEs (such as VSCode or IntelliJ) require special configuration for TypeScript to work when using [Plug'n'Play installs](https://yarnpkg.com/features/pnp).
 
-We need to install TypeScript and setup our IDE for PnP support.
+1) We need to install TypeScript and setup our IDE to support it.
+
+    ```bash
+    $ yarn add -D typescript
+    $ yarn dlx @yarnpkg/sdks vscode # enable VSCode integration
+    ```
+
+2) For safety reasons VSCode requires you to explicitly activate the custom TS settings: press <kbd>ctrl+shift+p</kbd> in a TypeScript file
+ 
+3) Choose "Select TypeScript Version"
+
+4) Pick "Use Workspace Version"
+
+
+### Other common editor tools
+
+Besides Typescript, we also want our project to support ESLint and Prettier
+
+To enable this, we just have to add them as dependendencies:
 
 ```bash
-$ yarn add -D typescript
-# enable VSCode integration
-$ yarn dlx @yarnpkg/sdks vscode
+$ yarn add eslint prettier
 ```
+---
+## Plugins
+
+---
+
+Going back to TypeScript, ---
 
 You can optionally enable [Yarn's TypeScript plugin](https://github.com/yarnpkg/berry/tree/master/packages/plugin-typescript), which helps manage `@types/*` dependencies automatically.
 
@@ -82,4 +111,11 @@ You can optionally enable [Yarn's TypeScript plugin](https://github.com/yarnpkg/
 $ yarn plugin import typescript
 ```
 
+Besides this, I have added two more plugins for convenience:
 
+```bash
+$ yarn plugin import interactive-tools  # adds support for various interactive commands.
+$ yarn plugin import workspace-tools  # adds support for various workspace-related commands.
+```
+
+You can find all the plugins in the [API Section](https://yarnpkg.com/api/modules/plugin_workspace_tools.html)
