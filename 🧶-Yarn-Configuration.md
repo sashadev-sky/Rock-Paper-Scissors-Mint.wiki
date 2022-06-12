@@ -19,8 +19,8 @@ nodeLinker: pnp
 # whole team will use the exact same Yarn version, without having to individually keep it up-to-date
 yarnPath: .yarn/releases/yarn-3.2.1.cjs
 
-# allows eslint to resolve "react-app" on the frontend
-# https://github.com/facebook/create-react-app/issues/10463
+# allows eslint to resolve "react-app" on the frontend: see https://github.com/facebook/create-react-app/issues/10463
+# Documentation: https://yarnpkg.com/configuration/yarnrc#packageExtensions
 packageExtensions:
   react-scripts@*:
     peerDependencies:
