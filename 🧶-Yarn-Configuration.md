@@ -1,5 +1,3 @@
-# Yarn Configuration
-
 How this project's workspaces were configured and how to work with them during development.
 
 ## Package Architecture
