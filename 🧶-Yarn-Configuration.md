@@ -14,6 +14,9 @@ Add a `.yarnrc.yml`:
 
 ```yml
 nodeLinker: pnp
+
+# Currently the preferred way to install Yarn within a project as it ensures that your
+# whole team will use the exact same Yarn version, without having to individually keep it up-to-date
 yarnPath: .yarn/releases/yarn-3.2.1.cjs
 
 # allows eslint to resolve "react-app" on the frontend
