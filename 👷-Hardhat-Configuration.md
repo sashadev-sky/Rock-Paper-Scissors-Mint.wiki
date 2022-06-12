@@ -10,6 +10,7 @@ How this project's Hardhat workspace (`rps-hardhat`) was configured and how to w
 - **`ts-node`**, **`typechain`**, **`@typechain/ethers-v5`**, **`@typechain/hardhat`**: Adds support to generate contract typings on compile
 - **`ethers.js`**, **`@nomiclabs/hardhat-ethers`**, **`hardhat-deploy`**, : Allows using `ethers.js` from anywhere in the workspace
 - **`hardhat-deploy-ethers`**: extends the `ethers` object with additional `hardhat-deploy` specific functionality
+- **`@nomiclabs/hardhat-waffle`**, **`'ethereum-waffle@^3.0.0'`**: Hardhat integration with **Waffle** to build smart contract tests, taking advantage of both
 - **`@openzeppelin/hardhat-upgrades`**: OpenZeppelin Upgradable Contracts support
 - **`dotevn`**: add support for referencing environment variables from `.env`
 
