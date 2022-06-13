@@ -35,7 +35,7 @@ packageExtensions:
 
 > The workspaces root will have it's own `package.json` with a `workspaces` field and `private` set to true.
 
-The below command initializes it for you by creating the `package.json`, an empty `packages` directory, a `yarn.lock`, `.gitignore`, and a `.editorconfig`.
+The below command initializes it for you by creating the `package.json`, an empty `packages` directory, a `yarn.lock`, `.gitignore`, `.editorconfig`, and `README.md`.
 
 ```bash
 $ yarn init -w
@@ -48,7 +48,8 @@ $ yarn init -w
 We initialize two packages, one used to compile and deploy smart contracts and the other to build and ship a web UI to interact with them:
 
 ```bash
-$ yarn packages/hardhat init && yarn workspace hardhat add -D hardhat && yarn workspace hardhat hardhat  # init a Hardhat project
+$ yarn packages/hardhat init && rm packages/hardhat/README.md  # remove conflicting files Hardhat setup will create
+$ yarn workspace hardhat add -D hardhat && yarn workspace hardhat hardhat  # init a Hardhat project
 $ yarn create react-app --template typescript packages/frontend  # init a React project using the react-app TS template
 ```
 
