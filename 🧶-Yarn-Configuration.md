@@ -31,20 +31,30 @@ packageExtensions:
 ---
 ## Package Architecture
 
-Initialize workspaces.
+### Workspaces root
+
+> The workspaces root will have it's own `package.json` with a `workspaces` field and `private` set to true.
+
+The below command initializes it for you by creating the `package.json`, a `packages` directory, a `yarn.lock`, and a `.editorconfig`.
 
 ```bash
-$ yarn init -w  # this creates the `packages` folder, `package.json`, and `yarn.lock`.
+$ yarn init -w
 ```
 
-Initialize two new packages, one for contract development and one for the frontend that links to it: 
+### Workspaces packages
+
+> Each directory in `packages` should be a workspace. These will contain their own `package.json`, but they all share a single `yarn.lock` from the root
+
+We initialize two packages, one used to compile and deploy smart contracts and the other to build and ship a web UI to interact with them:
 
 ```bash
-$ yarn packages/hardhat init  # create a hardhat project
-$ yarn create react-app --template typescript packages/frontend  # create a frontend project using the react app template
+$ yarn packages/hardhat init && yarn workspace hardhat add -D hardhat && yarn workspace hardhat hardhat  # init a Hardhat project
+$ yarn create react-app --template typescript packages/frontend  # init a React project using the react-app TS template
 ```
 
-- Note: workspaces will be referenced by the `name` field set in their respective `package.json`, not their folder name. You can change the workspace names there manually.
+Workspaces are referenced by the `name` field set in their respective `package.json`, not their folder name. You can change the workspace names there manually.
+
+In this project, the `hardhat` workspace is renamed -> `rps-hardhat` and the `frontend` workspace -> `rps-frontend` after initializing them. So the workspace command becomes `$ yarn workspace <rps-hardhat | rps-frontend> <command>`
 
 ---
 ## Development
