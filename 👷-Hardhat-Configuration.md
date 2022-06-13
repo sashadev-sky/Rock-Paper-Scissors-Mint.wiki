@@ -13,7 +13,7 @@ After adding the `hardhat` development dependency, a TypeScript-enabled Hardhat 
 - **`ts-node`**, **`typechain`**, **`@typechain/ethers-v5`**, **`@typechain/hardhat`**: Adds support to generate contract typings on compile
 - **`ethers.js`**, **`@nomiclabs/hardhat-ethers`**, **`hardhat-deploy`**, : Allows using `ethers.js` from anywhere in the workspace
 - **`hardhat-deploy-ethers`**: extends the `ethers` object with additional `hardhat-deploy` specific functionality
-- **`@nomiclabs/hardhat-waffle`**, **`ethereum-waffle@^3.0.0`**: Hardhat integration with **Waffle** to build smart contract tests, taking advantage of both
+- **`@nomiclabs/hardhat-waffle`**, **`ethereum-waffle@4.0.0-alpha.8`**: Hardhat integration with **Waffle** to build smart contract tests, taking advantage of both
 - **`@openzeppelin/hardhat-upgrades`**: OpenZeppelin Upgradable Contracts support
 - **`dotevn`**: add support for referencing environment variables from `.env`
 
@@ -27,9 +27,9 @@ This project's setup, annotated for clarity:
 import { config as dotenvConfig } from 'dotenv';
 dotenvConfig();
 
+// there's no need to import @nomiclabs/hardhat-ethers as @nomiclabs/hardhat-waffle already does it.
 import '@nomiclabs/hardhat-waffle';
 import '@nomiclabs/hardhat-etherscan';
-import '@nomiclabs/hardhat-ethers';
 import '@openzeppelin/hardhat-upgrades';
 import { HardhatUserConfig, task } from 'hardhat/config';
 import 'hardhat-deploy';
