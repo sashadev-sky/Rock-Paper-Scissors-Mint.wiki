@@ -1,10 +1,13 @@
 How this project's Hardhat workspace (`rps-hardhat`) was configured and how to work with it during development.
 
+## Initialize Hardhat
+
+After adding the `hardhat` development dependency, a TypeScript-enabled Hardhat project can be initialized with the `$ yarn hardhat` command. Select the TypeScript option from the dropdown but install the necessary dependencies manually.
+
 ## Development Dependencies
 
 > All dependencies below added via `$ yarn workspace rps-hardhat add -D <package_name>`
 
-- **`hardhat`**: Adds Hardhat
 - **`typescript`**: Adds TypeScript support
 - **`chai`**, **`mocha`**, **`@types/node`**, **`@types/mocha`**, **`@types/chai`**: Adds TypeScript-enabled testing support
 - **`ts-node`**, **`typechain`**, **`@typechain/ethers-v5`**, **`@typechain/hardhat`**: Adds support to generate contract typings on compile
@@ -16,9 +19,9 @@ How this project's Hardhat workspace (`rps-hardhat`) was configured and how to w
 
 ## Configuration
 
-Create and setup a `tsconfig.json`
+A `tsconfig.json` will be setup for you already, as well as a starter `hardhat.config.ts`
 
-Setup `hardhat.config.ts`
+This project's setup, annotated for clarity:
 
 ```ts
 import { config as dotenvConfig } from 'dotenv';
