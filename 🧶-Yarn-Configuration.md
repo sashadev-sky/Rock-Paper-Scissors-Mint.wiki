@@ -35,7 +35,7 @@ packageExtensions:
 
 > The workspaces root will have it's own `package.json` with a `workspaces` field and `private` set to true.
 
-The below command initializes it for you by creating the `package.json`, a `packages` directory, a `yarn.lock`, and a `.editorconfig`.
+The below command initializes it for you by creating the `package.json`, an empty `packages` directory, a `yarn.lock`, `.gitignore`, and a `.editorconfig`.
 
 ```bash
 $ yarn init -w
@@ -43,7 +43,7 @@ $ yarn init -w
 
 ### Workspaces packages
 
-> Each directory in `packages` should be a workspace. These will contain their own `package.json`, but they all share a single `yarn.lock` from the root
+> Each directory in `packages` should be a workspace. These will contain their own `package.json`, but they all share a single `yarn.lock` from the root.
 
 We initialize two packages, one used to compile and deploy smart contracts and the other to build and ship a web UI to interact with them:
 
