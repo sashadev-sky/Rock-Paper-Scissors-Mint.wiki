@@ -54,15 +54,10 @@ const config: HardhatUserConfig = {
     networks: { // supported networks
       localhost: {
         url: 'http://localhost:8545',
-        /**
-         * if there is no mnemonic, it will just use account 0 of the hardhat node to deploy
-         * (you can put in a mnemonic here to set the deployer locally like so:
-         *
-         *     accounts: {
-         *       mnemonic: process.env.MNEMONIC,
-         *    },
-         * )
-         **/
+        // If there is no mnemonic, it will just use account 0 of the hardhat node to deploy
+        // accounts: {
+        //   mnemonic: process.env.MNEMONIC,
+        // },
       },
       rinkeby: {
         url: `https://eth-rinkeby.alchemyapi.io/v2/${process.env.ALCHEMY_STAGING_KEY}`,
@@ -85,8 +80,8 @@ const config: HardhatUserConfig = {
     },
     etherscan: {
       apiKey: {
-        rinkeby: process.env.ETHERSCAN_STAGING_KEY || '6EAGC2DEG6PP3M1GP1I86QJPQAUE4ESW1W',
-        mainnet: process.env.ETHERSCAN_PRODUCTION_KEY || '6EAGC2DEG6PP3M1GP1I86QJPQAUE4ESW1W',
+        rinkeby: process.env.ETHERSCAN_RINKEBY_KEY,
+        mainnet: process.env.ETHERSCAN_MAINNET_KEY,
       },
     },
   },
