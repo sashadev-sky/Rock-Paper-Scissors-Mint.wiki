@@ -95,7 +95,7 @@ const config: HardhatUserConfig = {
 export default config;
 ```
 
-Compile to generate contract typings
+Compile contracts and generate Typechain Typings
 
 ```bash
 $ yarn compile
