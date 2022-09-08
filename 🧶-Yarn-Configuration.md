@@ -51,12 +51,37 @@ We initialize two packages, one used to compile and deploy smart contracts and t
 
 **Hardhat (Compile and deploy smart contracts)**
 
-```bash
-$ yarn packages/hardhat init && rm packages/hardhat/README.md  # remove conflicting files Hardhat setup will create
-$ yarn workspace hardhat add -D hardhat && yarn workspace hardhat hardhat  # init a Hardhat project
-```
+1. Setup the package:
 
-- Select the TypeScript option from the dropdown but install the necessary dependencies manually.
+    ```bash
+    $ yarn packages/hardhat init && rm packages/hardhat/README.md  # remove conflicting files Hardhat setup will create
+    ```
+
+2. Initialize a Hardhat project:
+
+    ```bash
+    $ yarn workspace hardhat add -D hardhat && yarn workspace hardhat hardhat  # init a Hardhat project
+    ```
+
+3. When prompted, select the "Create a TypeScript project" option from the dropdown and "n" for installing dependencies
+
+    - **Note** on not installing the dependencies: when using Yarn to install Hardhat Toolbox (`@nomicfoundation/hardhat-toolbox`), you will also [need to install all packages used by the toolbox](https://github.com/nomicfoundation/hardhat/tree/master/packages/hardhat-toolbox#installation), so we don't use this package and will install dependencies manually when we [configure the Hardat project](https://github.com/sashadev-sky/Rock-Paper-Scissors-Mint/wiki/%F0%9F%91%B7-Hardhat-Configuration#development-dependencies)<br><br>
+
+    ```
+    888    888                      888 888               888
+    888    888                      888 888               888
+    888    888                      888 888               888
+    8888888888  8888b.  888d888 .d88888 88888b.   8888b.  888888
+    888    888     "88b 888P"  d88" 888 888 "88b     "88b 888
+    888    888 .d888888 888    888  888 888  888 .d888888 888
+    888    888 888  888 888    Y88b 888 888  888 888  888 Y88b.
+    888    888 "Y888888 888     "Y88888 888  888 "Y888888  "Y888
+
+    👷 Welcome to Hardhat v2.11.1 👷‍
+
+    ✔ What do you want to do? · Create a TypeScript project
+    ✔ Do you want to install this sample project's dependencies with npm (@nomicfoundation/hardhat-toolbox)? (Y/n) · n
+    ```
 
 ***
 
