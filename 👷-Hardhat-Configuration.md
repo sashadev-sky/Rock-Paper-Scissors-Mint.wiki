@@ -1,4 +1,4 @@
-How this project's Hardhat workspace (`rps-hardhat`) was configured and how to work with it during development.
+This wiki provides details on configuring Rock-Paper-Scissors-Mint's Hardhat workspace, **rps-hardhat**
 
 ## Initialize Hardhat
 
@@ -6,16 +6,40 @@ After adding the `hardhat` development dependency, a TypeScript-enabled Hardhat 
 
 ## Development Dependencies
 
-> All dependencies below added via `$ yarn workspace rps-hardhat add -D <package_name>`
+### Adding development dependencies
 
-- **`typescript`**: Adds TypeScript support
-- **`chai`**, **`mocha`**, **`@types/node`**, **`@types/mocha`**, **`@types/chai`**: Adds TypeScript-enabled testing support
-- **`ts-node`**, **`typechain`**, **`@typechain/ethers-v5`**, **`@typechain/hardhat`**: Adds support to generate contract typings on compile
-- **`ethers.js`**, **`@nomiclabs/hardhat-ethers`**, **`hardhat-deploy`**, : Allows using `ethers.js` from anywhere in the workspace
-- **`hardhat-deploy-ethers`**: extends the `ethers` object with additional `hardhat-deploy` specific functionality
-- **`@nomiclabs/hardhat-waffle`**, **`ethereum-waffle@4.0.0-alpha.8`**: Hardhat integration with **Waffle** to build smart contract tests, taking advantage of both
-- **`@openzeppelin/hardhat-upgrades`**: OpenZeppelin Upgradable Contracts support
-- **`dotevn`**: add support for referencing environment variables from `.env`
+> To add the below dependencies, run
+> ```bash
+> $ yarn workspace rps-hardhat add -D <package_name>
+> ```
+
+### Package Overview
+
+- **TypeScript**: Add TypeScript support
+  - **`typescript`**
+- **Testing**: Add TypeScript-enabled testing support
+  - **`chai`**
+  - **`mocha`**
+  - **`@types/node`**
+  - **`@types/mocha`**
+  - **`@types/chai`**
+  - **`ethereum-waffle@4.0.0-alpha.8`**
+  - **`@nomiclabs/hardhat-waffle`** - Hardhat integration with **Waffle** to build smart contract tests (taking advantage of both this and `ethereum-waffle`)
+- **Typings**: Add support to generate contract typings on compile
+  - **`ts-node`**
+  - **`typechain`**
+  - **`@typechain/ethers-v5`**
+  - **`@typechain/hardhat`**
+- **Ethereum Blockchain and Ecosystem Interactions**: Add support for blockchain interactions via `ethers.js` from anywhere in the workspace
+  - **`ethers.js`**,
+  - **`@nomiclabs/hardhat-ethers`**,
+  - **`hardhat-deploy`**
+  - **`hardhat-deploy-ethers`**: extends the `ethers` object with additional `hardhat-deploy` specific functionality
+- **Smart Contract Development**: OpenZeppelin Upgradable Contracts support
+  - **`@openzeppelin/contracts-upgradeable`**
+  - **`@openzeppelin/hardhat-upgrades`**
+- **General Development**
+  - **`dotevn`**: Support for referencing environment variables from `.env`
 
 ## Configuration
 
