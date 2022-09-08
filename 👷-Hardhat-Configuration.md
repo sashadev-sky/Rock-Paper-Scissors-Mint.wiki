@@ -36,6 +36,8 @@ This wiki provides details on configuring Rock-Paper-Scissors-Mint's Hardhat wor
 - **Smart Contract Development**: OpenZeppelin Upgradable Contracts support
   - **`@openzeppelin/contracts-upgradeable`**
   - **`@openzeppelin/hardhat-upgrades`**
+- **Smart Contract Verification**: Add support for verification with Etherscan if not deployed locally
+  - **`@nomiclabs/hardhat-etherscan`**
 - **General Development**
   - **`dotevn`**: Support for referencing environment variables from `.env`
 
