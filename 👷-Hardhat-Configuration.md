@@ -1,8 +1,6 @@
-This wiki provides details on configuring Rock-Paper-Scissors-Mint's Hardhat workspace, **rps-hardhat**
+# rps-hardhat
 
-## Initialize Hardhat
-
-After adding the `hardhat` development dependency, a TypeScript-enabled Hardhat project can be initialized with the `$ yarn hardhat` command. Select the TypeScript option from the dropdown but install the necessary dependencies manually.
+This wiki provides details on configuring Rock-Paper-Scissors-Mint's Hardhat workspace, **rps-hardhat**. It assumes you have [initialized the Yarn package and Hardhat project](https://github.com/sashadev-sky/Rock-Paper-Scissors-Mint/wiki/%F0%9F%A7%B6-Yarn-Configuration#workspaces-packages) already.
 
 ## Development Dependencies
 
