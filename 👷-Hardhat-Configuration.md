@@ -102,7 +102,7 @@ const config: HardhatUserConfig = {
       cache: '../frontend/src/generated/cache',
       artifacts: '../frontend/src/generated/artifacts',
     },
-    etherscan: {
+    etherscan: { // Provided by the `@nomiclabs/hardhat-etherscan` plugin
       apiKey: {
         rinkeby: process.env.ETHERSCAN_RINKEBY_KEY,
         mainnet: process.env.ETHERSCAN_MAINNET_KEY,
