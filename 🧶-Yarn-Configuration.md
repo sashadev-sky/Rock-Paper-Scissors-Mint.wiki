@@ -47,11 +47,26 @@ $ yarn init -w
 
 We initialize two packages, one used to compile and deploy smart contracts and the other to build and ship a web UI to interact with them:
 
+***
+
+**Hardhat (Compile and deploy smart contracts)**
+
 ```bash
 $ yarn packages/hardhat init && rm packages/hardhat/README.md  # remove conflicting files Hardhat setup will create
 $ yarn workspace hardhat add -D hardhat && yarn workspace hardhat hardhat  # init a Hardhat project
+```
+
+- Select the TypeScript option from the dropdown but install the necessary dependencies manually.
+
+***
+
+#### React (Build and ship a web UI)
+
+```bash
 $ yarn create react-app --template typescript packages/frontend  # init a React project using the react-app TS template
 ```
+
+***
 
 Workspaces are referenced by the `name` field set in their respective `package.json`, not their folder name. You can change the workspace names there manually.
 
