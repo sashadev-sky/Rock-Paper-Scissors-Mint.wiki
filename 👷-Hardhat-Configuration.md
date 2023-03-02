@@ -29,6 +29,7 @@ This wiki provides details on configuring Rock-Paper-Scissors-Mint's Hardhat wor
   - **`@typechain/ethers-v5`**
   - **`@typechain/hardhat`**
 - **Ethereum Blockchain and Ecosystem Interactions**: Add support for blockchain interactions via `ethers.js` from anywhere in the workspace
+  - **`alchemy-sdk`**
   - **`ethers.js`**,
   - **`@nomiclabs/hardhat-ethers`**,
   - **`hardhat-deploy`**
@@ -39,7 +40,7 @@ This wiki provides details on configuring Rock-Paper-Scissors-Mint's Hardhat wor
 - **Smart Contract Verification**: Add support for verification with Etherscan if not deployed locally
   - **`@nomiclabs/hardhat-etherscan`**
 - **General Development**
-  - **`dotevn`**: Support for referencing environment variables from `.env`
+  - **`dotenv`**: Support for referencing environment variables from `.env`
 
 ## Configuration
 
@@ -61,6 +62,8 @@ import 'hardhat-deploy-ethers';
 import '@typechain/hardhat';
 import '@typechain/ethers-v5';
 
+import { Network } from 'alchemy-sdk';
+
 const config: HardhatUserConfig = {
   solidity: {
     version: '0.8.10', // must match the solidity version you use in your contract
@@ -78,17 +81,19 @@ const config: HardhatUserConfig = {
     networks: { // supported networks
       localhost: {
         url: 'http://localhost:8545',
-        // If there is no mnemonic, it will just use account 0 of the hardhat node to deploy
+        // If there is no mnemonic, it will just use account 0 of the Hardhat node to deploy
         // accounts: {
         //   mnemonic: process.env.MNEMONIC,
         // },
       },
-      rinkeby: {
-        url: `https://eth-rinkeby.alchemyapi.io/v2/${process.env.ALCHEMY_STAGING_KEY}`,
-        accounts: { mnemonic: process.env.MNEMONIC },
+      goerli: {
+        url: `https://${Network.ETH_GOERLI}.g.alchemy.com/v2/${process.env.ALCHEMY_STAGING_KEY}`,
+        accounts: {
+          mnemonic: process.env.MNEMONIC
+        },
       },
       mainnet: {
-        url: `https://eth-mainnet.alchemyapi.io/v2/${process.env.ALCHEMY_PRODUCTION_KEY}`,
+        url: `https://${Network.ETH_MAINNET}.g.alchemy.com/v2/${process.env.ALCHEMY_PRODUCTION_KEY}`,
         accounts: {
           mnemonic: process.env.MNEMONIC,
         },
@@ -104,8 +109,8 @@ const config: HardhatUserConfig = {
     },
     etherscan: { // Provided by the `@nomiclabs/hardhat-etherscan` plugin
       apiKey: {
-        rinkeby: process.env.ETHERSCAN_RINKEBY_KEY,
-        mainnet: process.env.ETHERSCAN_MAINNET_KEY,
+        goerli: process.env.ETHERSCAN_STAGING_KEY || '',
+        mainnet: process.env.ETHERSCAN_MAINNET_KEY || '',
       },
     },
   },
@@ -113,5 +118,3 @@ const config: HardhatUserConfig = {
 
 export default config;
 ```
-
-
