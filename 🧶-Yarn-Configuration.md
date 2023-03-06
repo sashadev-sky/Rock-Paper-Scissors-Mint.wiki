@@ -142,12 +142,12 @@ Smart IDEs (such as VSCode or IntelliJ) require special configuration for TypeSc
 
 ### Other common editor tools
 
-Besides Typescript, we also want our project to support ESLint and Prettier
+Besides Typescript, we also want our project to support Prettier
 
-To enable this, we just have to add them as dependendencies:
+To enable this, we just have to add them as dependencies:
 
 ```bash
-$ yarn add eslint prettier
+$ yarn add prettier
 ```
 ---
 ## Plugins
