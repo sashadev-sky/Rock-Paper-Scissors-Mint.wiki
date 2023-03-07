@@ -44,9 +44,23 @@ This wiki provides details on configuring Rock-Paper-Scissors-Mint's Hardhat wor
 
 ## Configuration
 
-A `tsconfig.json` will be setup for you already, as well as a starter `hardhat.config.ts`
+A `tsconfig.json` will be setup for you already, as well as a starter `hardhat.config.ts`.
 
-This project's setup, annotated for clarity:
+### `.env.example`
+
+```shell
+# Required for deploying contracts to specific networks
+ALCHEMY_TESTNET_KEY=
+ALCHEMY_MAINNET_KEY=
+# Required for verifying code after deployment
+ETHERSCAN_TESTNET_KEY=
+ETHERSCAN_MAINNET_KEY=
+MNEMONIC=
+```
+
+### `hardhat.config.ts`
+
+This project's final `hardhat.config.ts`, annotated for clarity:
 
 ```ts
 import { config as dotenvConfig } from 'dotenv';
@@ -66,7 +80,7 @@ import { Network } from 'alchemy-sdk';
 
 const config: HardhatUserConfig = {
   solidity: {
-    version: '0.8.10', // must match the solidity version you use in your contract
+    version: '0.8.19', // must match the solidity version you use in your contract
       settings: {
         optimizer: {
           // prevent ProviderError: max code size exceeded
@@ -87,13 +101,13 @@ const config: HardhatUserConfig = {
         // },
       },
       goerli: {
-        url: `https://${Network.ETH_GOERLI}.g.alchemy.com/v2/${process.env.ALCHEMY_STAGING_KEY}`,
+        url: `https://${Network.ETH_GOERLI}.g.alchemy.com/v2/${process.env.ALCHEMY_TESTNET_KEY}`,
         accounts: {
           mnemonic: process.env.MNEMONIC
         },
       },
       mainnet: {
-        url: `https://${Network.ETH_MAINNET}.g.alchemy.com/v2/${process.env.ALCHEMY_PRODUCTION_KEY}`,
+        url: `https://${Network.ETH_MAINNET}.g.alchemy.com/v2/${process.env.ALCHEMY_MAINNET_KEY}`,
         accounts: {
           mnemonic: process.env.MNEMONIC,
         },
@@ -109,7 +123,7 @@ const config: HardhatUserConfig = {
     },
     etherscan: { // Provided by the `@nomiclabs/hardhat-etherscan` plugin
       apiKey: {
-        goerli: process.env.ETHERSCAN_STAGING_KEY || '',
+        goerli: process.env.ETHERSCAN_TESTNET_KEY || '',
         mainnet: process.env.ETHERSCAN_MAINNET_KEY || '',
       },
     },
