@@ -6,8 +6,8 @@ How this project's workspaces were configured and how to work with them during d
 
 Switch to the latest Yarn version for the fastest way to configure workspaces:
 
-```bash
-$ yarn set version berry
+```shell
+yarn set version berry
 ```
 
 Yarn installs on `.yarn/releases` and can be safely checked in the repo.
@@ -37,8 +37,8 @@ packageExtensions:
 
 The below command initializes it for you by creating the `package.json`, an empty `packages` directory, a `yarn.lock`, `.gitignore`, `.editorconfig`, and `README.md`.
 
-```bash
-$ yarn init -w
+```shell
+yarn init -w
 ```
 
 ### Workspaces packages
@@ -53,14 +53,14 @@ We initialize two packages, one used to compile and deploy smart contracts and t
 
 1. Setup the package:
 
-    ```bash
-    $ yarn packages/hardhat init && rm packages/hardhat/README.md  # remove conflicting files Hardhat setup will create
+    ```shell
+    yarn packages/hardhat init && rm packages/hardhat/README.md  # remove conflicting files Hardhat setup will create
     ```
 
 2. Initialize a Hardhat project:
 
-    ```bash
-    $ yarn workspace hardhat add -D hardhat && yarn workspace hardhat hardhat  # init a Hardhat project
+    ```shell
+    yarn workspace hardhat add -D hardhat && yarn workspace hardhat hardhat  # init a Hardhat project
     ```
 
 3. When prompted, select the "Create a TypeScript project" option from the dropdown and "n" for installing dependencies
@@ -87,8 +87,8 @@ We initialize two packages, one used to compile and deploy smart contracts and t
 
 #### React (Build and ship a web UI)
 
-```bash
-$ yarn create react-app --template typescript packages/frontend  # init a React project using the react-app TS template
+```shell
+yarn create react-app --template typescript packages/frontend  # init a React project using the react-app TS template
 ```
 
 ***
@@ -102,14 +102,14 @@ In this project, the `hardhat` workspace is renamed -> `rps-hardhat` and the `fr
 
 To install dependencies for all packages
 
-```bash
-$ yarn install
+```shell
+yarn install
 ```
 
 To reference nested package scripts
 
-```bash
-$ yarn workspace <workspace-name> <command_name>
+```shell
+yarn workspace <workspace-name> <command_name>
 ```
 
 ---
@@ -128,9 +128,9 @@ Smart IDEs (such as VSCode or IntelliJ) require special configuration for TypeSc
 
 1) We need to install TypeScript and setup our IDE to support it.
 
-    ```bash
-    $ yarn add -D typescript
-    $ yarn dlx @yarnpkg/sdks vscode # enable VSCode integration
+    ```shell
+    yarn add -D typescript
+    yarn dlx @yarnpkg/sdks vscode # enable VSCode integration
     ```
 
 2) For safety reasons VSCode requires you to explicitly activate the custom TS settings: press <kbd>ctrl+shift+p</kbd> in a TypeScript file
@@ -146,8 +146,8 @@ Besides Typescript, we also want our project to support Prettier
 
 To enable this, we just have to add them as dependencies:
 
-```bash
-$ yarn add prettier
+```shell
+yarn add prettier
 ```
 ---
 ## Plugins
@@ -158,15 +158,15 @@ Going back to TypeScript, ---
 
 You can optionally enable [Yarn's TypeScript plugin](https://github.com/yarnpkg/berry/tree/master/packages/plugin-typescript), which helps manage `@types/*` dependencies automatically.
 
-```bash
-$ yarn plugin import typescript
+```shell
+yarn plugin import typescript
 ```
 
 Besides this, I have added two more plugins for convenience:
 
-```bash
-$ yarn plugin import interactive-tools  # adds support for various interactive commands.
-$ yarn plugin import workspace-tools  # adds support for various workspace-related commands.
+```shell
+yarn plugin import interactive-tools  # adds support for various interactive commands.
+yarn plugin import workspace-tools  # adds support for various workspace-related commands.
 ```
 
 You can find all the plugins in the [API Section](https://yarnpkg.com/api/modules/plugin_workspace_tools.html)
