@@ -17,16 +17,18 @@ Add a `.yarnrc.yml`:
 ```yml
 nodeLinker: pnp
 
+pnpMode: loose
+checksumBehavior: update
 # Currently preferred way to install Yarn within a project - ensures using the exact same Yarn version
-yarnPath: .yarn/releases/yarn-3.2.1.cjs
+yarnPath: .yarn/releases/yarn-3.5.1.cjs
 
-# allows eslint to resolve "react-app" on the frontend: see https://github.com/facebook/create-react-app/issues/10463
+# allows `eslint` to resolve "react-app" on the frontend: see https://github.com/facebook/create-react-app/issues/10463
 packageExtensions:
   react-scripts@*:
     peerDependencies:
       eslint-config-react-app: "*"
 ```
-  - You can find additional documentation on `packageExtensions` [here](https://yarnpkg.com/configuration/yarnrc#packageExtensions)
+  - You can find additional documentation on `yarnrc` configuration [here](https://yarnpkg.com/configuration/yarnrc)
 
 ---
 ## Package Architecture
