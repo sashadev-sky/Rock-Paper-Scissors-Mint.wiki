@@ -90,7 +90,7 @@ const config: HardhatUserConfig = {
       },
     },
     namedAccounts: {
-      deployer: 0,
+      deployer: 0, // Setup the deployer account. By default it will take the first account as deployer
     },
     networks: { // supported networks
       localhost: {
