@@ -1,5 +1,3 @@
-# rps-hardhat
-
 This wiki provides details on configuring Rock-Paper-Scissors-Mint's Hardhat workspace, **rps-hardhat**. It assumes you have [initialized the Yarn package and Hardhat project](https://github.com/sashadev-sky/Rock-Paper-Scissors-Mint/wiki/%F0%9F%A7%B6-Yarn-Configuration#workspaces-packages) already.
 
 ## Development Dependencies
