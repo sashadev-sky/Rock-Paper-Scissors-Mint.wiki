@@ -1,6 +1,4 @@
-# How to Create and Deploy an ERC1155 NFT
-
-This wiki provides details on configuring Rock-Paper-Scissors-Mint's contract, **RPS**. It assumes you have [configured the Hardhat project](https://github.com/sashadev-sky/Rock-Paper-Scissors-Mint/wiki/%F0%9F%91%B7-Hardhat-Configuration) already.
+This wiki provides details on creating and deploying an ERC1155 NFT, as well as configuring **RPS**, Rock-Paper-Scissors-Mint's contract. It assumes you have [configured the Hardhat project](https://github.com/sashadev-sky/Rock-Paper-Scissors-Mint/wiki/%F0%9F%91%B7-Hardhat-Configuration) already.
 
 ## Creating a Contract
 
