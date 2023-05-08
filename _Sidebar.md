@@ -1,4 +1,4 @@
-**Sidebar**
+**Navigation**
 
 - [[🧶 Yarn Configuration]]
 - [[👷 Hardhat Configuration]]
