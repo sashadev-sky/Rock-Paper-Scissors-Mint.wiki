@@ -14,7 +14,7 @@ When hitting `uri` you will get a uri in the same format as the output shown bel
 
 ![Unsupported uri output](https://github.com/sashadev-sky/Rock-Paper-Scissors-Mint/blob/main/docs/images/ipfs-non-compatible-uri.png)
 
-**OpenSea does not support the returned URI format, so we will need to overwrite the `uri` function to return it in the correct format**
+**OpenSea does not support the returned URI format, so we will need to overwrite the `uri` function to return it in the correct format.**
 
 1. Import `StringsUpgradeable.sol`, an OpenZeppelin contract to convert `Integer` to `String`.
 
