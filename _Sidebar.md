@@ -1,3 +1,5 @@
+**TOC**
+
 - [[🧶 Yarn Configuration]]
 - [[👷 Hardhat Configuration]]
 - [[📃 Contract Configuration]]
