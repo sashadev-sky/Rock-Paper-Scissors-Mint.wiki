@@ -4,7 +4,7 @@ This wiki provides details on configuring Rock-Paper-Scissors-Mint's contract, *
 
 ## Creating a Contract
 
-Head over to the [OpenZeppelin Contracts Wizard](https://wizard.openzeppelin.com/) and fill out the generator for ERC1155. (See **Configuration** in [OpenZeppelin `ERC1155` Notes](https://github.com/sashadev-sky/Rock-Paper-Scissors-Mint/blob/main/docs/oz_erc1155.md))
+Head over to the [OpenZeppelin Contracts Wizard](https://wizard.openzeppelin.com/) and fill out the generator for ERC1155. (See **Configuration** in [OpenZeppelin `ERC1155` Notes](https://github.com/sashadev-sky/Rock-Paper-Scissors-Mint/wiki/OpenZeppelin-Configuration))
 
 ### Interacting with a Contract
 
