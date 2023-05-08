@@ -1,4 +1,4 @@
-**TOC**
+**Sidebar**
 
 - [[🧶 Yarn Configuration]]
 - [[👷 Hardhat Configuration]]
