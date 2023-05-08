@@ -57,7 +57,7 @@ Additionally there are multiple custom extensions, including:
 - `_setApprovalForAll(owner, operator, approved)`
 - `_beforeTokenTransfer(operator, from, to, ids, amounts, data)`
 
-## Configuration
+## RPS Configuration
 
 ### Settings (`IERC1155MetadataURI`)
 
